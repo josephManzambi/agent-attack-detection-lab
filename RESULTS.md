@@ -370,6 +370,47 @@ all 15 reps (both windows).**
 
 ---
 
+## 4b. Timing sensitivity: the 1 s figure depends on how fast the attacker runs
+
+The sub-agents make real requests with real pauses between them (20 to 150 ms per
+call, `emergent.py`), so a collision is counted at the 1 s window only if the two
+reads land within a second of each other on the wall clock. That makes the 1 s
+figure depend on how the attacker's process is scheduled. Measured on one laptop
+(18 cores, macOS), same code and seeds each time, 15 reps per run:
+
+| how `eval_reps.py` was run | 1 s separation (min to max) | collisions at 30 s |
+|---|---|---|
+| foreground, machine idle (3 runs) | 13.3× (11.3 to 15.3) | 14.2 |
+| foreground, all 18 cores kept busy | 13.3× (11.3 to 15.3) | 14.2 |
+| scheduled overnight by launchd | 11.0× (9.3 to 13.0) | 14.2 |
+| background priority, run 1 | 8.4× (6.0 to 11.7) | 14.2 |
+| background priority, run 2 | 9.2× (5.7 to 11.7) | 14.2 |
+
+Reproduce on macOS:
+
+```bash
+python3 eval_reps.py                 # foreground
+taskpolicy -b python3 eval_reps.py   # background priority
+```
+
+**Observations**
+- **CPU load alone changes nothing.** With every core busy the result is the same
+  to the decimal. 🟢
+- **Slower timers lower the figure.** At background priority the system stretches
+  the process's pauses, and the 1 s separation falls from about 13× to 8 to 9×. 🟢
+- **The attack itself does not change.** The 30 s column is 14.2 in every run: the
+  same duplicate reads happen, they just land more than a second apart. 🟢
+- **So the 1 s window partly measures the attacker's speed.** Anything that spreads
+  the sub-agents' reads out (a slower machine, network latency to a real target, a
+  deliberate delay) moves collisions out of the window without any change in
+  behaviour. This is a third weakness of the signal, next to dedup (Section 3) and
+  sub-second retries (Section 5, Axis 1). 🟢
+- The 13× headline is therefore the figure for a foreground run on this machine,
+  not a constant. Only two background runs were made, so "8 to 9×" is a range seen,
+  not an interval. 🟠
+
+---
+
 ## 5. Deep axes (sub-second retries, ROC, sub-agent count, CI)
 
 `study_axes.py`. The attacker is always *caught* here (TP = 1.00); the whole

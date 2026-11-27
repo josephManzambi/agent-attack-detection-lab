@@ -101,6 +101,10 @@ This is a reproducible model, not a measurement of real ARTEX traffic. The benig
 agents and the attacker are synthetic, though their shapes come from the public
 reports. It covers the web and identity layer, not the cloud control plane
 tradecraft, and it uses no real malware, command and control, or indicators. The
+headline figure also depends on timing: the same code gives about 13 times
+separation in a foreground run and 8 to 9 times at background priority, because
+the collisions land further apart when the attacker runs slower (RESULTS.md,
+Section 4b). The
 step that would turn this from a clean model into an empirical finding is running
 it against real benign traffic, such as actual retry storms and pollers.
 

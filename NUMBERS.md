@@ -23,6 +23,7 @@ confusion, so they are called out in every row:
 | 9 | sub-second-retry FP @1 s | 0 / 4.25 / **5.0** | real concurrent, 2 agents | 1 s | agents 8 + retry 5 @ slow/med/**fast** | `study_axes.py` Axis 1 | 🟢 TP stays 1.00 |
 | 10 | ROC over window (fast retry) | FP 2.38→5.0, TP 1.00 | real concurrent, 2 agents | 0.25–60 s | agents 8 + retry 5 (fast) | `study_axes.py` Axis 2 | 🟢 0.25 s halves FP, never 0 |
 | 11 | sub-agent-count separation | 15× / 28× / 43× / **72×** | real concurrent, 2/3/4/6 | 1 s | agents 8 + retry 5 (**slow**) | `study_axes.py` Axis 3 | 🟢 denominator ≈ 0 (slow retries don't collide sub-second), so this ≈ raw collision count |
+| 12 | timing sensitivity @1 s | 13.3× foreground, **8.4× and 9.2×** at background priority | real concurrent, 2 agents | 1 s | retry 5 only (1–8 s) | `eval_reps.py`, `taskpolicy -b python3 eval_reps.py` | 🟢 same code and seeds; 30 s collisions identical (14.2) in every run |
 
 ## The two reconciliations that matter
 
@@ -49,6 +50,12 @@ removes that**: 0.25 s only halves it. And a one-line dedup makes the attacker's
 collisions **0**. Weak, real prior; not a reliable detector.
 
 ## Notes
+
+- **The 1 s figures are for a foreground run.** The same code gives about 13× in
+  the foreground (also with every CPU core busy) and 8 to 9× at background
+  priority, because slower timers spread the same collisions past the 1 s window
+  (#12, RESULTS.md Section 4b). An overnight scheduled run gave 11×. Quote 13× as
+  "in a foreground run on one laptop", not as a constant.
 
 - The headline separation is **about 13×** (really ~13 attacker collisions against
   0 benign at a 1 s window). An earlier draft quoted 9.6×, which came from an older
