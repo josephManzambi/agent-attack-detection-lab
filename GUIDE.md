@@ -67,7 +67,7 @@ python3 eval_reps.py          # repeat 15x for stability
 ```
 
 Expected shape: a genuinely concurrent attacker makes ~13 collisions at a 1s
-window vs ~1 for the worst benign source (~10x), stable across 15 reps; the
+window vs 0 for the worst benign source (about 13x), stable across 15 reps; the
 dedup attacker makes 0 every time.
 
 ## 5. Push every axis

@@ -131,7 +131,7 @@ flowchart TB
     direction LR
     D_LOG["events.jsonl: http + egress +<br/>collisions + benign agents & retries"]
     D_LOG --> D_NAIVE["naive:<br/>flag LLM egress"] --> D_FP["FP scales 1:1<br/>with benign agents"]
-    D_LOG --> D_COMB["combined: egress + enum<br/>+ reads + collision &lt;1s"] --> D_OUT["catches NAIVE attacker ~10x at 1s;<br/>EVADED by dedup; FPs on retries"]
+    D_LOG --> D_COMB["combined: egress + enum<br/>+ reads + collision &lt;1s"] --> D_OUT["catches NAIVE attacker ~13x at 1s;<br/>EVADED by dedup; FPs on retries"]
   end
   L_PORT --> D_LOG
 
@@ -334,7 +334,7 @@ id pool over real sockets. Collisions now **emerge** (uncoordinated) or not
 **Observations**
 - **The signal is real, not just an artifact.** With true concurrency the
   collisions emerge on their own, and at a **1 s window** they clear the worst
-  benign retry source ~10:1. 🟠→🟢
+  benign retry source ~13:1. 🟠→🟢
 - **Totally evadable.** The coordinated attacker emits **0.00** at every window:
   one lock removes the signal entirely. 🟢
 - **Window is load-bearing.** Real sub-agent races collide in milliseconds;
