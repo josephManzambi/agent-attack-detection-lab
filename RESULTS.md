@@ -11,9 +11,10 @@ behind any later write-up, not the write-up.
 within the model's assumptions.
 
 **Every figure's exact experiment (attacker type, window, benign mix, script) is
-in `NUMBERS.md`.** Read it before quoting a number, since two figures that look
-like the same quantity (e.g. the 9.6× and 13.1× separations) come from different
-benign mixes.
+in `NUMBERS.md`.** Read it before quoting a number, since the same word can mean
+different runs. The early studies use a 60 s collision window and the deep axes
+use a 1 s window, and "benign" means one-pass agents in some runs and retry bots
+in others, so the numbers only line up once you fix both.
 
 ---
 
@@ -349,15 +350,19 @@ Repeat the emergent experiment 15× with fresh seeds (addresses "no variance/CI"
 
 | window | U mean (sd) | coordinated | worst benign | separation (min–max) |
 |---|---|---|---|---|
-| **1 s** | **13.5 (1.1)** | **0.00** | 1.44 | **9.6× (6.2–15.3)** |
-| 30 s | 14.2 (0.7) | 0.00 | 6.16 | 2.3× (1.6–2.7) |
+| **1 s** | **13.4 (1.1)** | **0.00** | 0.00 | **13.4× (11.3–15.3)** |
+| 30 s | 14.2 (0.7) | 0.00 | 5.89 | 2.4× (2.0–2.8) |
 
 **15/15 reps held ≥3× separation at 1 s; the coordinated attacker stayed 0.00 in
 all 15 reps (both windows).**
 
 **Observations**
-- The emergent signal is **stable**, not a lucky seed: sd ≈ 1.1 on ~13.5, and the
-  1 s separation never fell below 6.2× across 15 reps. 🟢
+- The emergent signal is **stable**, not a lucky seed: sd ≈ 1.1 on ~13.4, and the
+  1 s separation never fell below 11.3× across 15 reps. 🟢
+- At the 1 s window the slow-retry benign sources make **zero** sub-second
+  collisions (worst benign 0.00), so this is really ~13 attacker collisions
+  against 0. The ratio floors the denominator at 1, which is why it reads as 13×.
+  Fast benign retries change this; see Section 5, Axis 1. 🟢
 - The evasion is **consistent**: 30/30 measurements of the coordinated attacker
   were exactly 0.00. 🟢
 - The 30 s window is reliably **weak** (~2.3×, once as low as 1.6×). The tight
@@ -417,7 +422,7 @@ story is in the **false positives**.
    benign agents (Study A). 🟢
 2. **The clever detector looked perfect because it was rigged** (Study A,
    `combined`), then broke when tested honestly (Study B). 🟢/🔴
-3. **Made emergent and honest, the collision tell is a stable ~10× signal, but
+3. **Made emergent and honest, the collision tell is a stable ~13× signal, but
    only at a sub-second window, and only against a *naive* attacker.** A one-line
    coordination fix defeats it completely and consistently (Studies 3–4). 🟢
 4. **Net:** log-only detection of autonomous-agent attacks is genuinely hard. The

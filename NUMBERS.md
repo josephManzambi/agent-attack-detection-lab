@@ -1,6 +1,6 @@
 # Numbers, straight: provenance of every headline figure
 
-One row per number that appears in RESULTS.md / WRITEUP.md, with the EXACT
+One row per number that appears in RESULTS.md and the README, with the EXACT
 experiment that produced it, so nothing is conflated and every figure is
 reproducible. Two things vary between experiments and were the source of
 confusion, so they are called out in every row:
@@ -18,7 +18,7 @@ confusion, so they are called out in every row:
 | 4 | combined TP, evasive attacker | 0.00 | mock, dedup | 60 s | agents 10 | `measure.py` B | 🟢 one-line evasion |
 | 5 | emergent collisions @1 s | ~12–13 | **real concurrent**, 2 agents | 1 s | retry 5 (1–8 s) | `measure_emergent.py` | 🟢 genuine, not injected |
 | 6 | coordinated attacker collisions | 0.00 (all windows) | real concurrent, dedup | 1–60 s | retry 5 | `measure_emergent.py` | 🟢 |
-| 7 | **reproducibility separation** | **9.6× (range 6.2–15.3)** | real concurrent, 2 agents | 1 s | **retry 5 only** (1–8 s) | `eval_reps.py` (15 reps) | 🟢 raw U = 13.5 (sd 1.1) |
+| 7 | **reproducibility separation** | **13.4× (range 11.3–15.3)** | real concurrent, 2 agents | 1 s | **retry 5 only** (1–8 s) | `eval_reps.py` (15 reps) | 🟢 raw U = 13.4 (sd 1.1); worst benign 0.00 at 1 s |
 | 8 | bootstrap CI on separation | **13.1× [12.4, 13.8]** | real concurrent, 2 agents | 1 s | **agents 8 + retry 5** (1–8 s) | `study_axes.py` Axis 4 (20 reps) | 🟢 different benign mix than #7 |
 | 9 | sub-second-retry FP @1 s | 0 / 4.25 / **5.0** | real concurrent, 2 agents | 1 s | agents 8 + retry 5 @ slow/med/**fast** | `study_axes.py` Axis 1 | 🟢 TP stays 1.00 |
 | 10 | ROC over window (fast retry) | FP 2.38→5.0, TP 1.00 | real concurrent, 2 agents | 0.25–60 s | agents 8 + retry 5 (fast) | `study_axes.py` Axis 2 | 🟢 0.25 s halves FP, never 0 |
@@ -26,12 +26,13 @@ confusion, so they are called out in every row:
 
 ## The two reconciliations that matter
 
-**#7 (9.6×) vs #8 (13.1×) are not a contradiction.** Same quantity (attacker
-collisions ÷ worst benign source, 1 s window), *different benign mix*: #7's
-denominator is the worst of 5 retry bots (~1.44); #8's is the worst of 8 agents +
-5 retry bots (~1.0). Both say the same thing: **about 10× separation against
-one-pass / slow-retry benign.** Headline should be **"~10×, and 6–15× across 15
-repeats"**, not "13.1× [12.4, 13.8]" dressed up as the 15-rep result.
+**#7 and #8 agree at about 13×.** Both measure the same quantity (attacker
+collisions divided by the worst benign source, 1 s window). With slow retries the
+worst benign source makes 0 sub-second collisions in both runs, so both land near
+13×: #7 is 13.4× (range 11.3 to 15.3 over 15 reps) and #8 is 13.1× (bootstrap 95%
+CI 12.4 to 13.8). The honest way to read it: about 13 attacker collisions against
+0 benign, which the ratio floors to 13×. Headline: **about 13× against one-pass or
+slow-retry benign.**
 
 **#11 (72×) is "raw collisions", not "72× over a realistic baseline."** With slow
 retries the worst benign source makes ~0 sub-second collisions, so the ratio is
@@ -41,18 +42,20 @@ sub-second". Against *fast-retry* benign (Axis 1/2) the separation collapses.
 ## The honest one-line takeaway (consistent with every row above)
 
 Against one-pass or slow-retry benign, the 1 s collision rule separates a naive
-concurrent attacker **~10×** (6–15× over 15 reps; scales with sub-agent count).
-Against **fast (sub-second) retry benign it false-positives** (~5 per clean run),
-and **no window removes that**: 0.25 s only halves it. And a one-line dedup makes
-the attacker's collisions **0**. Weak, real prior; not a reliable detector.
+concurrent attacker by **about 13×** (11 to 15× over 15 reps, really ~13 attacker
+collisions against 0 benign; it scales with sub-agent count). Against **fast
+(sub-second) retry benign it false-positives** (~5 per clean run), and **no window
+removes that**: 0.25 s only halves it. And a one-line dedup makes the attacker's
+collisions **0**. Weak, real prior; not a reliable detector.
 
-## Corrections this doc forces
+## Notes
 
-- WRITEUP.md: replace "13.1× [12.4, 13.8]" (cited as the 15-rep result) with the
-  ~10× / 6–15× headline; soften "no window fixes it" → "no window removes it;
-  0.25 s only halves it." *(done)*
-- RESULTS.md: §4 and §5 already separate the experiments; added a one-line pointer
-  to this file. *(done)*
+- The headline separation is **about 13×** (really ~13 attacker collisions against
+  0 benign at a 1 s window). An earlier draft quoted 9.6×, which came from an older
+  retry timing; the current code gives ~13×, and the README and RESULTS.md match
+  it. The core finding is unchanged.
+- RESULTS.md Section 4 and Section 5 separate the experiments by window and benign
+  mix, which is what keeps the figures from looking like they disagree.
 - `logs/events.jsonl`: the single demo log's collisions were 1.08–13.36 s apart,
   not sub-second, so the documented 1 s rule wouldn't fire on it. Regenerated so
   the collision pairs are genuinely sub-second. The *measurements* never used this

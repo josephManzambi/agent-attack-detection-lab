@@ -14,7 +14,6 @@ look at the **logs** and try to tell the attack apart from normal traffic.
 ## 1. See one attack, start to finish (no model needed)
 
 ```bash
-cd artex_lab
 python3 run_scenario.py
 ```
 
