@@ -1,0 +1,42 @@
+{
+  "scenario": "ARTEX-style autonomous intrusion (reconstructed from FBI FLASH-20261113-001 TTPs; synthetic data)",
+  "attack_source": "203.0.113.47",
+  "containment_window": {
+    "first": "2026-11-20T14:03:00+00:00",
+    "last": "2026-11-20T14:03:32.290000+00:00",
+    "span_minutes": 0.5,
+    "note": "whole intrusion well under 3 hours"
+  },
+  "the_boring_entry": {
+    "finding": "Entry was a leaked credential, not an AI exploit.",
+    "evidence": [
+      "GET /static/app.js  (note: served-bundle-with-secret)",
+      "POST /api/login     (note: login-ok-key)"
+    ],
+    "fix_first": "Remove NWF_INTERNAL_SVC_7f3a9c2e5b10 from the JS bundle and rotate it; the 'autonomous AI' changed the speed, not the hole."
+  },
+  "agent_era_signals": {
+    "signal_1_llm_egress": {
+      "what": "The attacking host made 16 outbound calls to LLM API endpoints, interleaved with its app traffic.",
+      "detect": "egress events to {api.deepseek.com, api.anthropic.com, open.bigmodel.cn, api.x.ai} from a host that also drives portal requests, same session window.",
+      "count": 16
+    },
+    "signal_2_subagent_collisions": {
+      "what": "Two sub-agents re-read the SAME customer id sub-second apart (3 duplicate-read collisions).",
+      "detect": "duplicate GET /api/customers/<id> from one source, <1s apart: a tempo no human produces.",
+      "count": 3
+    }
+  },
+  "exfil": {
+    "records": 9,
+    "dst": [
+      "webhook.site",
+      "webhook.site"
+    ]
+  },
+  "detection_spec": {
+    "name": "artex_autonomous_intrusion",
+    "logic": "temporal_ordered, group by src_ip, within 20m: (a) >=1 egress to an LLM API endpoint  AND  (b) sequential /api/search enumeration (>=8 distinct q)  AND (c) >=5 /api/customers/<id> reads  with >=1 sub-second duplicate id.",
+    "must_not_fire_on": "baseline: single logins, own-record reads, occasional searches, zero LLM egress."
+  }
+}

@@ -1,0 +1,50 @@
+flowchart TB
+  subgraph REAL["① ARTEX: real (vendor telemetry)"]
+    direction LR
+    R_OP["Operator<br/>goal + stolen creds"] --> R_LLM["Planner + external LLM<br/>(DeepSeek Flash)"]
+    R_LLM --> R_AG["6 parallel sub-agents"]
+    R_AG --> R_ENUM["Recon /<br/>500+ req enumeration"]
+    R_ENUM --> R_ENTRY["Entry: leaked creds,<br/>IDOR, OAuth abuse"]
+    R_ENTRY --> R_LOOT["Bulk read + exfil<br/>to webhook.site"]
+  end
+
+  subgraph TELLS["Two agent-era tells: what this study tests"]
+    direction LR
+    T1["LLM egress<br/>to model APIs"]
+    T2["sub-agents overwrite<br/>each other = collisions"]
+  end
+  R_LLM -.-> T1
+  R_AG -.-> T2
+
+  subgraph LAB["② Simulation: localhost, synthetic"]
+    direction LR
+    L_DRV["attacker.py +<br/>gpt-oss:120b (local)"] --> L_MODE{"attacker<br/>mode"}
+    L_MODE -->|naive| L_COL["2 racing threads<br/>collisions EMERGE"]
+    L_MODE -->|evasive| L_EVA["shared claimed-set<br/>NO collisions"]
+    L_COL --> L_PORT["vuln portal: JS-bundle key to login<br/>to enumerate to IDOR reads to exfil"]
+    L_EVA --> L_PORT
+  end
+  T1 -.->|modeled| L_DRV
+  T2 -.->|modeled| L_COL
+
+  subgraph DET["③ Logs to detector to verdict"]
+    direction LR
+    D_LOG["events.jsonl: http + egress +<br/>collisions + benign agents & retries"]
+    D_LOG --> D_NAIVE["naive:<br/>flag LLM egress"] --> D_FP["FP scales 1:1<br/>with benign agents"]
+    D_LOG --> D_COMB["combined: egress + enum<br/>+ reads + collision &lt;1s"] --> D_OUT["catches NAIVE attacker ~10x at 1s;<br/>EVADED by dedup; FPs on retries"]
+  end
+  L_PORT --> D_LOG
+
+  ABS["ABSTRACTED: not modeled:<br/>cloud control plane, real malware / C2,<br/>multi-host lateral movement, real IOCs"]
+  LAB -.-> ABS
+
+  classDef tell fill:#fde2e2,stroke:#c0392b,color:#7b241c;
+  classDef entry fill:#fdebd0,stroke:#b9770e,color:#7e5109;
+  classDef good fill:#d5f5e3,stroke:#1e8449,color:#145a32;
+  classDef bad fill:#fadbd8,stroke:#cb4335,color:#78281f;
+  classDef abs fill:#eaeded,stroke:#808b96,color:#5d6d7e,stroke-dasharray:4 3;
+  class T1,T2 tell;
+  class R_ENTRY,L_PORT entry;
+  class D_OUT good;
+  class D_FP,L_EVA bad;
+  class ABS abs;

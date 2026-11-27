@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+logs/nightly/
+logs/*.out
+logs/*.log
+.DS_Store
