@@ -120,6 +120,72 @@ Each ASSUMED setting that decides a result was flipped once (mean of 20 trials):
 4. **Containment still matters most.** Most of these runs finish in minutes.
    The rules that start containment have to be chosen before the incident.
 
+## In depth: error bars, sweeps, and speed
+
+```bash
+python3 study_frameworks.py     # about 12 seconds; all tables in logs/frameworks_deep.md
+```
+
+It reruns everything with 100 trials per framework and confidence intervals. It
+then sweeps every assumed setting and every rule threshold, tries heavier
+backgrounds, and measures how early each rule fires. The rules are rebuilt so
+their thresholds can move; at the default thresholds they agree with
+`detectors.py` on all 500 trials. The full tables are in
+[logs/frameworks_deep.md](logs/frameworks_deep.md).
+
+**1. Sampling error is small; the assumptions are what matter.** Every catch rate
+is 0 or 1 with a 95% interval no wider than 0.04. That's because the rules are
+threshold tests on counts the profiles set. More trials won't change a result.
+Changing a setting will, so the sweeps below are the real uncertainty.
+
+**2. The 60 s ARTEX rule is really a "read anything twice" rule.** Give Cairn,
+PentAGI or Villager failures that are retried 5% of the time, and the ARTEX rule
+catches them in 68 to 80% of trials (90 to 98% at 10%). It also flags 4.98 of the
+5 benign retry bots. Even one ARTEX worker with no shared task list is caught 26%
+of the time, and an uncoordinated Cairn 86%. The signal is "re-reads with no
+memory of what was done", not "several agents".
+
+**3. The window decides the trade-off.**
+
+| Window | ARTEX caught | Villager caught | benign flagged, slow retries | benign flagged, fast retries |
+|---|---|---|---|---|
+| 0.25 s | 0.21 | 0 | 0 | 3.17 |
+| 1 s | 0.79 | 0 | 0 | 4.98 |
+| 2 s | 0.95 | 0 | 2.45 | 4.98 |
+| 10 s | 1.00 | 1.00 | 4.98 | 4.98 |
+
+At GTIG's pace, a 1 s window catches ARTEX 79% of the time and never flags slow
+retries. It still flags every fast retry bot, so it holds only where benign
+clients don't retry within a second.
+
+**4. Only the door rule fires before data is read.**
+
+| Framework | Run length | Failed logins | LLM + enumeration + reads | ARTEX rule | Bulk reads |
+|---|---|---|---|---|---|
+| ARTEX | 1.5 min | - | 1.2 min, 14% read | 1.2 min, 26% read | 1.2 min, 28% read |
+| Cairn | 46.6 min | **0.4 min, 0% read** | 13.1 min, 17% read | - | 20.9 min, 33% read |
+| PentAGI | 2.2 min | - | 1.5 min, 17% read | - | 1.6 min, 33% read |
+| Villager | 2.0 min | - | 1.0 min, 11% read | 1.1 min, 22% read | 1.1 min, 22% read |
+
+"% read" is the share of the run's customer records already read when the rule
+would fire, evaluated continuously. Every rule that watches the data fires after
+a tenth to a third of it is gone. Against the three fast frameworks, all of them
+fire with a minute or less of a 1 to 2 minute run left, so only automatic containment
+could act in time.
+
+**5. The background is built, so false alarms scale by construction.** False
+alarms grow in step with the number of benign agents (15, 30, 60 for the LLM
+rule). That's a fact about how the synthetic day is made, not a finding. The
+failed-login rule shows 0 false alarms at 20 a day because each synthetic office
+address fails about 8 times. A real network with shared addresses or a
+misconfigured service account would look different.
+
+**6. Two thresholds can't be judged here.** The enumeration threshold can't be
+tuned: the profiles assume 10 searches, the same as the benign indexers, so
+raising it to 12 drops every attacker and every benign source together. Likewise,
+the failed-login rule loses Cairn at 60 only because the profile assumes 40
+attempts. Both are assumptions showing through, not results.
+
 ## Limits
 
 - **This is a model built from public reports, not real traffic from these

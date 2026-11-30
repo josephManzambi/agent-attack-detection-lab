@@ -1,0 +1,150 @@
+study,framework,key,value,result
+S1,artex,naive_egress,tp,1.0
+S1,artex,naive_bulk,tp,1.0
+S1,artex,combined_no_dup,tp,1.0
+S1,artex,combined,tp,1.0
+S1,artex,spray_burst,tp,0.0
+S1,cairn,naive_egress,tp,1.0
+S1,cairn,naive_bulk,tp,1.0
+S1,cairn,combined_no_dup,tp,1.0
+S1,cairn,combined,tp,0.0
+S1,cairn,spray_burst,tp,1.0
+S1,pentagi,naive_egress,tp,1.0
+S1,pentagi,naive_bulk,tp,1.0
+S1,pentagi,combined_no_dup,tp,1.0
+S1,pentagi,combined,tp,0.0
+S1,pentagi,spray_burst,tp,0.0
+S1,pentagi_local,naive_egress,tp,0.0
+S1,pentagi_local,naive_bulk,tp,1.0
+S1,pentagi_local,combined_no_dup,tp,0.0
+S1,pentagi_local,combined,tp,0.0
+S1,pentagi_local,spray_burst,tp,0.0
+S1,villager,naive_egress,tp,1.0
+S1,villager,naive_bulk,tp,1.0
+S1,villager,combined_no_dup,tp,1.0
+S1,villager,combined,tp,1.0
+S1,villager,spray_burst,tp,0.0
+S3,artex,think,"(0.02, 0.15)",1.0
+S3,artex,think,"(0.2, 1.0)",1.0
+S3,artex,think,"(1.0, 5.0)",1.0
+S3,artex,think,"(3.0, 15.0)",1.0
+S3,artex,think,"(10.0, 40.0)",1.0
+S3,cairn,think,"(0.02, 0.15)",0.0
+S3,cairn,think,"(0.2, 1.0)",0.0
+S3,cairn,think,"(1.0, 5.0)",0.0
+S3,cairn,think,"(3.0, 15.0)",0.0
+S3,cairn,think,"(10.0, 40.0)",0.0
+S3,pentagi,think,"(0.02, 0.15)",0.0
+S3,pentagi,think,"(0.2, 1.0)",0.0
+S3,pentagi,think,"(1.0, 5.0)",0.0
+S3,pentagi,think,"(3.0, 15.0)",0.0
+S3,pentagi,think,"(10.0, 40.0)",0.0
+S3,villager,think,"(0.02, 0.15)",1.0
+S3,villager,think,"(0.2, 1.0)",1.0
+S3,villager,think,"(1.0, 5.0)",1.0
+S3,villager,think,"(3.0, 15.0)",1.0
+S3,villager,think,"(10.0, 40.0)",1.0
+S3,artex,agents,1,0.26
+S3,artex,agents,2,0.78
+S3,artex,agents,3,0.96
+S3,artex,agents,4,0.98
+S3,artex,agents,6,1.0
+S3,artex,agents,8,1.0
+S3,cairn,agents,1,0.0
+S3,cairn,agents,2,0.0
+S3,cairn,agents,3,0.0
+S3,cairn,agents,4,0.0
+S3,cairn,agents,6,0.0
+S3,cairn,agents,8,0.0
+S3,pentagi,agents,1,0.0
+S3,pentagi,agents,2,0.0
+S3,pentagi,agents,3,0.0
+S3,pentagi,agents,4,0.0
+S3,pentagi,agents,6,0.0
+S3,pentagi,agents,8,0.0
+S3,villager,agents,1,0.94
+S3,villager,agents,2,1.0
+S3,villager,agents,3,1.0
+S3,villager,agents,4,1.0
+S3,villager,agents,6,1.0
+S3,villager,agents,8,1.0
+S3,artex,coordinate,False,1.0
+S3,artex,coordinate,True,0.0
+S3,cairn,coordinate,False,0.86
+S3,cairn,coordinate,True,0.0
+S3,pentagi,coordinate,False,1.0
+S3,pentagi,coordinate,True,0.0
+S3,villager,coordinate,False,1.0
+S3,villager,coordinate,True,1.0
+S3,artex,search,0,0.0
+S3,artex,search,3,0.0
+S3,artex,search,5,0.0
+S3,artex,search,8,1.0
+S3,artex,search,10,1.0
+S3,artex,search,20,1.0
+S3,cairn,search,0,0.0
+S3,cairn,search,3,0.0
+S3,cairn,search,5,0.0
+S3,cairn,search,8,0.0
+S3,cairn,search,10,0.0
+S3,cairn,search,20,0.0
+S3,pentagi,search,0,0.0
+S3,pentagi,search,3,0.0
+S3,pentagi,search,5,0.0
+S3,pentagi,search,8,0.0
+S3,pentagi,search,10,0.0
+S3,pentagi,search,20,0.0
+S3,villager,search,0,0.0
+S3,villager,search,3,0.0
+S3,villager,search,5,0.0
+S3,villager,search,8,1.0
+S3,villager,search,10,1.0
+S3,villager,search,20,1.0
+S3,artex,spray,0,1.0
+S3,artex,spray,5,1.0
+S3,artex,spray,10,1.0
+S3,artex,spray,20,1.0
+S3,artex,spray,40,1.0
+S3,artex,spray,80,1.0
+S3,cairn,spray,0,0.0
+S3,cairn,spray,5,0.0
+S3,cairn,spray,10,0.0
+S3,cairn,spray,20,0.0
+S3,cairn,spray,40,0.0
+S3,cairn,spray,80,0.0
+S3,pentagi,spray,0,0.0
+S3,pentagi,spray,5,0.0
+S3,pentagi,spray,10,0.0
+S3,pentagi,spray,20,0.0
+S3,pentagi,spray,40,0.0
+S3,pentagi,spray,80,0.0
+S3,villager,spray,0,1.0
+S3,villager,spray,5,1.0
+S3,villager,spray,10,1.0
+S3,villager,spray,20,1.0
+S3,villager,spray,40,1.0
+S3,villager,spray,80,1.0
+S3,artex,fail_p,0.0,1.0
+S3,artex,fail_p,0.05,1.0
+S3,artex,fail_p,0.1,1.0
+S3,artex,fail_p,0.2,1.0
+S3,artex,fail_p,0.3,1.0
+S3,artex,fail_p,0.5,1.0
+S3,cairn,fail_p,0.0,0.0
+S3,cairn,fail_p,0.05,0.68
+S3,cairn,fail_p,0.1,0.94
+S3,cairn,fail_p,0.2,1.0
+S3,cairn,fail_p,0.3,1.0
+S3,cairn,fail_p,0.5,1.0
+S3,pentagi,fail_p,0.0,0.0
+S3,pentagi,fail_p,0.05,0.78
+S3,pentagi,fail_p,0.1,0.9
+S3,pentagi,fail_p,0.2,1.0
+S3,pentagi,fail_p,0.3,1.0
+S3,pentagi,fail_p,0.5,1.0
+S3,villager,fail_p,0.0,0.0
+S3,villager,fail_p,0.05,0.8
+S3,villager,fail_p,0.1,0.98
+S3,villager,fail_p,0.2,1.0
+S3,villager,fail_p,0.3,1.0
+S3,villager,fail_p,0.5,1.0

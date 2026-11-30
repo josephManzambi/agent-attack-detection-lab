@@ -83,6 +83,7 @@ python3 eval_reps.py           # repeat 15 times for variance
 python3 study_axes.py          # sub second retries, ROC window curve, sub agent count, CI
 python3 campaign.py            # run everything and write a report
 python3 compare_frameworks.py  # the same detections against other frameworks
+python3 study_frameworks.py    # the same, with error bars, sweeps, and time to detect
 ```
 
 A full walkthrough with expected output is in [GUIDE.md](GUIDE.md).
@@ -97,7 +98,7 @@ A full walkthrough with expected output is in [GUIDE.md](GUIDE.md).
 | `detectors.py` | the naive and combined detection rules |
 | `measure*.py`, `eval_reps.py`, `study_axes.py` | the measurement studies |
 | `campaign.py` | runs the model comparison and all studies together |
-| `frameworks.py`, `compare_frameworks.py` | profiles of other frameworks from public reports, and the comparison |
+| `frameworks.py`, `compare_frameworks.py`, `study_frameworks.py` | profiles of other frameworks from public reports, and the comparison |
 
 ## The data, honestly
 

@@ -29,6 +29,10 @@ confusion, so they are called out in every row:
 | 14 | failed-login rule on Cairn | TP 1.00, FP 0 | Cairn profile (40 sprayed logins) | n/a | agents 10 + retry 5 | `compare_frameworks.py` | 🟡 spray count assumed; Unit 42 reports spraying, not a number |
 | 15 | ARTEX collisions @1 s, simulated clock | 1.05 at GTIG's pace, **12.35** at the lab's pace | ARTEX profile, 6 agents | 1 s | none (attacker only) | `compare_frameworks.py` | 🟢 12.35 matches row 5 (12–13), so the generator agrees with the live run |
 
+| 16 | ARTEX rule with rare retries | 68–80% caught at 5%, 90–98% at 10% | Cairn, PentAGI, Villager profiles | 60 s | none (attacker only) | `study_frameworks.py` S3 | 🟢 the 60 s rule is a re-read detector, not a sub-agent detector |
+| 17 | 1 s window at GTIG's pace | ARTEX 0.79, slow-retry FP 0, fast-retry FP 4.98 | ARTEX profile | 1 s | agents 10 + retry 5 | `study_frameworks.py` S4 | 🟡 pace from GTIG's "27 events in 23 seconds" |
+| 18 | share read before a rule fires | door rule 0% (Cairn); data rules 11–33% | all profiles | n/a | attacker only | `study_frameworks.py` S6 | 🟡 assumes the rule is evaluated continuously |
+
 ## The two reconciliations that matter
 
 **#7 and #8 agree at about 13×.** Both measure the same quantity (attacker
