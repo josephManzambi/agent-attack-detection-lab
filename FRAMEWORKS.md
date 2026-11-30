@@ -18,6 +18,7 @@ Each setting is marked in the code as **SOURCE** (taken from a named report) or
 | Framework | Workers | Share a task list? | Model calls go to | Way in | Scanning | Source |
 |---|---|---|---|---|---|---|
 | **ARTEX** | 6 sub-agents | **No**, they "overwrite one another" | DeepSeek and other APIs | Stolen credentials | 500+ fuzzing requests | GTIG, 30 Oct 2026 |
+| **ARTEX, password spraying** | Same | Same | Same | **Password spraying**, "failed sign-ins about a second apart" | Same | Microsoft, 29 Nov 2026 |
 | **Cairn** | 1 worker per operation | **Yes**, a shared board of "immutable facts" | Zhipu GLM, DeepSeek | **Password spraying**, brute force | Not named | Unit 42, 12 Nov 2026 |
 | **PentAGI** | A team (count not given) | Assumed yes ("Flows" of planned steps) | Cloud **or local** models | Not described | nmap, SQLmap | GTIG, 30 Oct 2026 |
 | **Villager** | Parallel subtasks | Yes, a task manager tracks them | DeepSeek | Not described | Kali tools | Straiker, 11 Sep 2025 |
@@ -36,6 +37,7 @@ of 400 human events, 10 benign AI agents and 5 retry bots, 20 trials each.
 | Framework | Minutes | Requests | Model calls seen | Failed logins | Same record twice within 1 s | within 30 s |
 |---|---|---|---|---|---|---|
 | ARTEX | 1.5 | 548 | 48 | 0 | 1.05 | 12.35 |
+| ARTEX, password spraying | 4.3 | 748 | 48 | 200 | 1.10 | 11.95 |
 | Cairn | 53.6 | 82 | 84 | 40 | 0 | 0 |
 | PentAGI | 2.2 | 342 | 42 | 0 | 0 | 0 |
 | PentAGI, local model | 2.2 | 342 | **0** | 0 | 0 | 0 |
@@ -47,6 +49,7 @@ of 400 human events, 10 benign AI agents and 5 retry bots, 20 trials each.
 | Framework | Any LLM call | Bulk reads | LLM + enumeration + reads | ...plus a repeat read (the ARTEX rule) | 20+ failed logins |
 |---|---|---|---|---|---|
 | ARTEX | 1.00 / 15 | 1.00 / 18.2 | 1.00 / 10 | **1.00** / 5 | 0 / 0 |
+| ARTEX, password spraying | 1.00 / 15 | 1.00 / 18.2 | 1.00 / 10 | **1.00** / 5 | **1.00 / 0** |
 | Cairn | 1.00 / 15 | 1.00 / 18.2 | 1.00 / 10 | **0** / 5 | **1.00 / 0** |
 | PentAGI | 1.00 / 15 | 1.00 / 18.2 | 1.00 / 10 | **0** / 5 | 0 / 0 |
 | PentAGI, local model | **0** / 15 | 1.00 / 18.2 | **0** / 10 | **0** / 5 | 0 / 0 |
@@ -213,6 +216,7 @@ records not yet read; the rule's first alert plus the response time)
 | Framework, best rule | Inline block, 1 s | Automatic, 30 s | On-call, 15 min | Same day, 4 h |
 |---|---|---|---|---|
 | ARTEX, LLM + enumeration + reads | 81% | 0% | 0% | 0% |
+| ARTEX with password spraying, failed logins | 100% | **100%** | 0% | 0% |
 | Cairn, failed logins | 100% | 100% | 70% | 0% |
 | PentAGI, LLM + enumeration + reads | 82% | 26% | 0% | 0% |
 | Villager, LLM + enumeration + reads | 88% | 38% | 0% | 0% |
@@ -224,6 +228,32 @@ records not yet read; the rule's first alert plus the response time)
   automatic containment saves everything and a 15-minute on-call response still
   saves 70%.
 - **A response the same day, or the next, saves nothing for any framework.**
+
+## What Microsoft's post adds (29 November 2026)
+
+[Microsoft Security](https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/)
+describes ARTEX from its own simulation environment, not from a production
+deployment, in a post that is mostly about its Microsoft Perception product.
+Three points change or support this study:
+
+- **ARTEX also sprays passwords.** Microsoft's Wiz-derived guidance describes
+  "failed sign-ins about a second apart across hundreds of users". So ARTEX now
+  has a second profile, `artex_spray` (200 attempts; "hundreds" is ASSUMED as
+  200). With it, the failed-login rule catches ARTEX in every trial with no false
+  alarms. It fires 0.9 minutes in, before any record is read, and a 30-second
+  automatic response keeps every record safe.
+- **Its ready detections match this study's conclusion.** The detections
+  Microsoft rated ready include "a password spray followed by a successful
+  sign-in", and they "focus on the resulting behavior rather than ARTEX itself".
+  That's the advice above: watch the door, not one framework's quirks.
+- **The design weakens the collision signal further.** "A planner agent chooses
+  the next move, worker agents run tools." A planner that hands out each move
+  implies some coordination, which would reduce double reads. GTIG still saw
+  sub-agents overwrite each other, so both can be true. But it's one more
+  reason not to rely on the collision.
+
+The post doesn't cover records read twice, outside model calls or bulk reads,
+so it neither supports nor contradicts those results.
 
 ## Limits
 

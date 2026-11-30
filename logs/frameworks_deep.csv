@@ -4,6 +4,11 @@ S1,artex,naive_bulk,tp,1.0
 S1,artex,combined_no_dup,tp,1.0
 S1,artex,combined,tp,1.0
 S1,artex,spray_burst,tp,0.0
+S1,artex_spray,naive_egress,tp,1.0
+S1,artex_spray,naive_bulk,tp,1.0
+S1,artex_spray,combined_no_dup,tp,1.0
+S1,artex_spray,combined,tp,1.0
+S1,artex_spray,spray_burst,tp,1.0
 S1,cairn,naive_egress,tp,1.0
 S1,cairn,naive_bulk,tp,1.0
 S1,cairn,combined_no_dup,tp,1.0

@@ -27,6 +27,15 @@ Share of the run's customer records not yet read when the response cuts the atta
 | combined | 70% | 0% | 0% | 0% | 0% |
 | naive_bulk | 67% | 0% | 0% | 0% | 0% |
 
+**ARTEX, password spraying**
+
+| rule | inline block, 1 s | automatic, 30 s | on-call, 15 min | same day, 4 h | next day, 24 h |
+|---|---|---|---|---|---|
+| spray_burst | 100% | 100% | 0% | 0% | 0% |
+| combined_no_dup | 81% | 0% | 0% | 0% | 0% |
+| combined | 70% | 0% | 0% | 0% | 0% |
+| naive_bulk | 68% | 0% | 0% | 0% | 0% |
+
 **Cairn**
 
 | rule | inline block, 1 s | automatic, 30 s | on-call, 15 min | same day, 4 h | next day, 24 h |

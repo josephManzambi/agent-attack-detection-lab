@@ -34,7 +34,7 @@ from emergent import collisions_within
 HERE = os.path.dirname(os.path.abspath(__file__))
 DAY = "2026-11-20"
 TRIALS = 20
-ORDER = ["artex", "cairn", "pentagi", "pentagi_local", "villager"]
+ORDER = ["artex", "artex_spray", "cairn", "pentagi", "pentagi_local", "villager"]
 
 
 def spray_burst(events):

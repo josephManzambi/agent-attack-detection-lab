@@ -36,6 +36,8 @@ confusion, so they are called out in every row:
 | 19 | cost to beat each rule | ARTEX rule: none; door rule: 3 days for 40 guesses | profiles, one change each | n/a | n/a | `study_evasion.py` E1 | 🟡 door cost scales with how many guesses the attacker needs |
 | 20 | records safe with automatic 30 s response | ARTEX 0%, PentAGI 26%, Villager 38%, Cairn 100% | profiles | n/a | attacker only | `study_evasion.py` E2 | 🟡 assumes continuous evaluation; 1 s inline block gives 81–100% |
 
+| 21 | failed-login rule on ARTEX with spraying | TP 1.00, FP 0; fires at 0.9 min, 0% read; 100% records safe with 30 s response | `artex_spray` profile (200 attempts) | n/a | agents 10 + retry 5 | `compare_frameworks.py`, `study_frameworks.py` S6, `study_evasion.py` E2 | 🟡 spraying from Microsoft's 29 Nov 2026 post; the count of 200 is assumed |
+
 ## The two reconciliations that matter
 
 **#7 and #8 agree at about 13×.** Both measure the same quantity (attacker

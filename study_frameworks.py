@@ -40,7 +40,7 @@ from emergent import collisions_within
 HERE = os.path.dirname(os.path.abspath(__file__))
 DAY = "2026-11-20"
 N = 100
-NAMES = ["artex", "cairn", "pentagi", "pentagi_local", "villager"]
+NAMES = ["artex", "artex_spray", "cairn", "pentagi", "pentagi_local", "villager"]
 CUST = re.compile(r"/api/customers/(\d+)")
 SEARCH = re.compile(r"/api/search\?q=([^&]*)")
 SLOW, FAST = (1.0, 8.0), (0.05, 0.9)

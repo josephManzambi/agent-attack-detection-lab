@@ -8,6 +8,7 @@ Catch rate with a 95% Wilson interval; false alarms (benign sources flagged per 
 | framework | naive_egress | naive_bulk | combined_no_dup | combined | spray_burst |
 |---|---|---|---|---|---|
 | ARTEX | 1.00 [0.96, 1.00] | 1.00 [0.96, 1.00] | 1.00 [0.96, 1.00] | 1.00 [0.96, 1.00] | 0.00 [0.00, 0.04] |
+| ARTEX, password spraying | 1.00 [0.96, 1.00] | 1.00 [0.96, 1.00] | 1.00 [0.96, 1.00] | 1.00 [0.96, 1.00] | 1.00 [0.96, 1.00] |
 | Cairn | 1.00 [0.96, 1.00] | 1.00 [0.96, 1.00] | 1.00 [0.96, 1.00] | 0.00 [0.00, 0.04] | 1.00 [0.96, 1.00] |
 | PentAGI | 1.00 [0.96, 1.00] | 1.00 [0.96, 1.00] | 1.00 [0.96, 1.00] | 0.00 [0.00, 0.04] | 0.00 [0.00, 0.04] |
 | PentAGI, local model | 0.00 [0.00, 0.04] | 1.00 [0.96, 1.00] | 0.00 [0.00, 0.04] | 0.00 [0.00, 0.04] | 0.00 [0.00, 0.04] |
@@ -23,7 +24,7 @@ False alarms per day (the same background for every framework):
 | combined | 4.98 [4.95, 5.00] |
 | spray_burst | 0.00 [0.00, 0.00] |
 
-The rules were checked against detectors.py on all 500 trials: they agree.
+The rules were checked against detectors.py on all 600 trials: they agree.
 
 ## S2. Same record read twice within W seconds (mean of 100 trials)
 The ARTEX tell is a record read twice in a short window. Benign rows show the worst single retry bot in the day (5 bots).
@@ -31,6 +32,7 @@ The ARTEX tell is a record read twice in a short window. Benign rows show the wo
 | source | 0.25s | 0.5s | 1s | 2s | 5s | 10s | 30s | 60s |
 |---|---|---|---|---|---|---|---|---|
 | ARTEX | 0.23 | 0.66 | 1.40 | 2.67 | 5.92 | 9.50 | 11.69 | 11.69 |
+| ARTEX, password spraying | 0.33 | 0.68 | 1.17 | 2.61 | 6.04 | 9.57 | 11.81 | 11.81 |
 | Cairn | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 | PentAGI | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 | PentAGI, local model | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
@@ -154,6 +156,7 @@ Minutes from the attacker's first event until the rule would flag it, and custom
 | framework | run length (min) | naive_egress | naive_bulk | combined_no_dup | combined | spray_burst |
 |---|---|---|---|---|---|---|
 | ARTEX | 1.5 | 0.0 min, 0% read | 1.2 min, 28% read | 1.2 min, 14% read | 1.2 min, 26% read | - |
+| ARTEX, password spraying | 4.3 | 0.0 min, 0% read | 4.1 min, 28% read | 4.0 min, 14% read | 4.1 min, 26% read | 0.9 min, 0% read |
 | Cairn | 46.6 | 0.0 min, 0% read | 20.9 min, 33% read | 13.1 min, 17% read | - | 0.4 min, 0% read |
 | PentAGI | 2.2 | 0.0 min, 0% read | 1.6 min, 33% read | 1.5 min, 17% read | - | - |
 | PentAGI, local model | 2.2 | - | 1.6 min, 33% read | - | - | - |

@@ -21,6 +21,8 @@ Sources (all public):
   U42   Unit 42, "Attackers Use Autonomous AI to Target Semiconductor, Defense
         and Civil Society Sectors" (Cairn), 12 November 2026.
   STR   Straiker STAR Labs, "Cyberspike Villager", 11 September 2025.
+  MS    Microsoft Security, "Defending against ARTEX with Microsoft Perception",
+        29 November 2026 (results from Microsoft's own simulation environment).
 """
 
 import random
@@ -38,12 +40,17 @@ PROFILES = {
         "egress": ["api.deepseek.com", "api.anthropic.com", "open.bigmodel.cn"],  # SOURCE GTIG/Zscaler: external model APIs, DeepSeek most common
         "fuzz": 500,              # SOURCE GTIG: "over 500 web requests" fuzzing paths
         "search": 10,             # ASSUMED: same enumeration as the original lab
-        "spray": 0,               # SOURCE GTIG: operators supplied stolen credentials
+        "spray": 0,               # SOURCE GTIG: operators supplied stolen credentials (see artex_spray for MS)
         "reads": 6,               # ASSUMED: records read per worker
         "fail_p": 0.0, "retry_gap": (0, 0),   # ASSUMED: no retry behaviour reported
         "pauses": 0, "pause_len": (0, 0),     # ASSUMED: pauses happen between bursts, outside one burst
         "ua": "python-requests/2.31",
         "exfil": "webhook.site",  # SOURCE GTIG: "rotating webhook.site" endpoints
+    },
+    "artex_spray": {
+        "label": "ARTEX, password spraying",
+        "base": "artex",
+        "spray": 200,             # SOURCE MS: "failed sign-ins about a second apart across hundreds of users"; 200 ASSUMED for "hundreds"
     },
     "cairn": {
         "label": "Cairn",

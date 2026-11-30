@@ -144,7 +144,7 @@ def e2():
     say("## E2. Records still safe when containment lands (%d trials)" % N)
     say("Share of the run's customer records not yet read when the response cuts the attacker off: the rule's first alert (evaluated continuously) plus the response time. 0% if the rule never fires.")
     say()
-    for name in ("artex", "cairn", "pentagi", "villager"):
+    for name in ("artex", "artex_spray", "cairn", "pentagi", "villager"):
         say("**%s**" % frameworks.profile(name)["label"])
         say()
         rows = []
