@@ -25,6 +25,10 @@ confusion, so they are called out in every row:
 | 11 | sub-agent-count separation | 15× / 28× / 43× / **72×** | real concurrent, 2/3/4/6 | 1 s | agents 8 + retry 5 (**slow**) | `study_axes.py` Axis 3 | 🟢 denominator ≈ 0 (slow retries don't collide sub-second), so this ≈ raw collision count |
 | 12 | timing sensitivity @1 s | 13.3× foreground, **8.4× and 9.2×** at background priority | real concurrent, 2 agents | 1 s | retry 5 only (1–8 s) | `eval_reps.py`, `taskpolicy -b python3 eval_reps.py` | 🟢 same code and seeds; 30 s collisions identical (14.2) in every run |
 
+| 13 | ARTEX rule across frameworks | ARTEX 1.00, Villager 1.00, **Cairn 0, PentAGI 0** | profiles in `frameworks.py` | 60 s | agents 10 + retry 5 (1–8 s) | `compare_frameworks.py` | 🟡 a model of public reports; PentAGI's 0 rests on an assumed shared task list |
+| 14 | failed-login rule on Cairn | TP 1.00, FP 0 | Cairn profile (40 sprayed logins) | n/a | agents 10 + retry 5 | `compare_frameworks.py` | 🟡 spray count assumed; Unit 42 reports spraying, not a number |
+| 15 | ARTEX collisions @1 s, simulated clock | 1.05 at GTIG's pace, **12.35** at the lab's pace | ARTEX profile, 6 agents | 1 s | none (attacker only) | `compare_frameworks.py` | 🟢 12.35 matches row 5 (12–13), so the generator agrees with the live run |
+
 ## The two reconciliations that matter
 
 **#7 and #8 agree at about 13×.** Both measure the same quantity (attacker
