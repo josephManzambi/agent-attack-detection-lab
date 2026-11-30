@@ -33,6 +33,9 @@ confusion, so they are called out in every row:
 | 17 | 1 s window at GTIG's pace | ARTEX 0.79, slow-retry FP 0, fast-retry FP 4.98 | ARTEX profile | 1 s | agents 10 + retry 5 | `study_frameworks.py` S4 | 🟡 pace from GTIG's "27 events in 23 seconds" |
 | 18 | share read before a rule fires | door rule 0% (Cairn); data rules 11–33% | all profiles | n/a | attacker only | `study_frameworks.py` S6 | 🟡 assumes the rule is evaluated continuously |
 
+| 19 | cost to beat each rule | ARTEX rule: none; door rule: 3 days for 40 guesses | profiles, one change each | n/a | n/a | `study_evasion.py` E1 | 🟡 door cost scales with how many guesses the attacker needs |
+| 20 | records safe with automatic 30 s response | ARTEX 0%, PentAGI 26%, Villager 38%, Cairn 100% | profiles | n/a | attacker only | `study_evasion.py` E2 | 🟡 assumes continuous evaluation; 1 s inline block gives 81–100% |
+
 ## The two reconciliations that matter
 
 **#7 and #8 agree at about 13×.** Both measure the same quantity (attacker

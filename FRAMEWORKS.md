@@ -186,6 +186,45 @@ raising it to 12 drops every attacker and every benign source together. Likewise
 the failed-login rule loses Cairn at 60 only because the profile assumes 40
 attempts. Both are assumptions showing through, not results.
 
+## Evasion cost and records protected
+
+```bash
+python3 study_evasion.py     # a few seconds; tables in logs/evasion.md
+```
+
+**What it costs to get past each rule** (the change was checked by simulation
+where it is a profile setting)
+
+| Rule | Cheapest change | What it costs the attacker |
+|---|---|---|
+| The ARTEX rule (repeat read) | Workers share a task list | **Nothing measurable.** Same run length, same records, one shared set in the code |
+| Any LLM call, and LLM + enumeration + reads | Run the model locally | **Capability.** In the 30 Nov nightly run, local models finished the lab's chain alone in 1 of 10 runs |
+| LLM + enumeration + reads | Search 7 times, not 10 | **Little.** It still finds 86% of records, against 92% |
+| Bulk reads (10 a day) | Read at most 9 a day | **Days.** One run's 30 to 36 records take 4 days |
+| Failed logins (20 a day) | Guess at most 19 times a day | **Days to get in.** 40 guesses take 3 days, 200 take 11, 1,000 take 53 |
+
+The rule built on ARTEX's own trace is the cheapest to beat. The rules on the way
+in and on the volume of data cost the attacker the speed that makes these
+frameworks dangerous.
+
+**Records still safe when containment lands** (share of the run's customer
+records not yet read; the rule's first alert plus the response time)
+
+| Framework, best rule | Inline block, 1 s | Automatic, 30 s | On-call, 15 min | Same day, 4 h |
+|---|---|---|---|---|
+| ARTEX, LLM + enumeration + reads | 81% | 0% | 0% | 0% |
+| Cairn, failed logins | 100% | 100% | 70% | 0% |
+| PentAGI, LLM + enumeration + reads | 82% | 26% | 0% | 0% |
+| Villager, LLM + enumeration + reads | 88% | 38% | 0% | 0% |
+
+- **Against the fast frameworks, only a block within seconds protects anything.**
+  ARTEX reads its records in about 20 seconds, so even a 30-second automatic
+  response is too late.
+- **Cairn is the exception, because it gets caught at the door.** It's slow, so
+  automatic containment saves everything and a 15-minute on-call response still
+  saves 70%.
+- **A response the same day, or the next, saves nothing for any framework.**
+
 ## Limits
 
 - **This is a model built from public reports, not real traffic from these

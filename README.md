@@ -84,6 +84,7 @@ python3 study_axes.py          # sub second retries, ROC window curve, sub agent
 python3 campaign.py            # run everything and write a report
 python3 compare_frameworks.py  # the same detections against other frameworks
 python3 study_frameworks.py    # the same, with error bars, sweeps, and time to detect
+python3 study_evasion.py       # what it costs to beat each rule, and records protected
 ```
 
 A full walkthrough with expected output is in [GUIDE.md](GUIDE.md).
@@ -98,7 +99,7 @@ A full walkthrough with expected output is in [GUIDE.md](GUIDE.md).
 | `detectors.py` | the naive and combined detection rules |
 | `measure*.py`, `eval_reps.py`, `study_axes.py` | the measurement studies |
 | `campaign.py` | runs the model comparison and all studies together |
-| `frameworks.py`, `compare_frameworks.py`, `study_frameworks.py` | profiles of other frameworks from public reports, and the comparison |
+| `frameworks.py`, `compare_frameworks.py`, `study_frameworks.py`, `study_evasion.py` | profiles of other frameworks from public reports, and the comparison |
 
 ## The data, honestly
 
@@ -107,6 +108,8 @@ results are robust, which are suggestive, and which are an artifact of how the
 data was built.
 - [FRAMEWORKS.md](FRAMEWORKS.md) compares ARTEX with Cairn, PentAGI, and
 Villager, and marks which settings come from a report and which are assumed.
+- [PREDICTIONS.md](PREDICTIONS.md) lists what the model predicts for a real
+PentAGI run, written before running it.
 - [NUMBERS.md](NUMBERS.md) traces every headline figure to the exact experiment
 that produced it, so nothing is conflated.
 
