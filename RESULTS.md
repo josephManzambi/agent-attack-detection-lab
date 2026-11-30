@@ -463,6 +463,23 @@ story is in the **false positives**.
 
 ---
 
+## 6. Other frameworks (Cairn, PentAGI, Villager)
+
+The same detectors, run against profiles of three other agentic frameworks built
+from public reports. Full method, sources, and the sensitivity check are in
+[FRAMEWORKS.md](FRAMEWORKS.md); `python3 compare_frameworks.py` reproduces it.
+
+- **The ARTEX rule catches ARTEX and Villager, and misses Cairn and PentAGI in
+  every trial.** The collision needs sub-agents that don't share a task list, and
+  only ARTEX is reported to work that way. Villager is caught because it retries,
+  which benign retry bots also do. 🟡
+- **Cairn, slow and quiet, is caught by a plain failed-login rule** (20 or more a
+  day), with no false alarms, because it got in by spraying passwords. 🟡
+- **A local model removes the LLM-egress signal entirely** (PentAGI supports
+  local backends). 🟢
+- **Check:** at the original lab's pace the simulated generator gives 12.35
+  collisions within 1 s, against 12 to 13 in the live run (Section 3). 🟢
+
 ## What all the data says
 
 1. **The obvious detector fails.** Flagging LLM egress false-positives 1:1 with

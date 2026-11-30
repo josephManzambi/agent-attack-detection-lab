@@ -1,14 +1,24 @@
-# ARTEX, and how red, blue, and purple teams should handle it
+# Catching AI agent attacks: a lab for red, blue, and purple teams
 
-A small, reproducible lab for practising against ARTEX style autonomous agent
-attacks. Everything runs on your own machine, all of the data is made up, and it
-does not run ARTEX. You run the attack, hunt it in the logs, and see for yourself
-where detection holds and where it breaks.
+A small, reproducible lab for practising against attacks run by autonomous AI
+agents. You run the attack, hunt it in the logs, and see for yourself where
+detection holds and where it breaks. Everything runs on your own machine, all of
+the data is made up, and no real attack tool is run.
 
-Built from the public reporting (the FBI FLASH of 13 November 2026, plus the
-Microsoft, Google/Mandiant, Zscaler, Elastic, and Check Point write ups). It
-reproduces the observable pattern so defenders can practise. It does not touch any
-real system.
+ARTEX is the worked example, because it is the best documented agentic
+offensive framework (the FBI FLASH of 13 November 2026, plus the Google/Mandiant,
+Microsoft, Zscaler, Elastic, and Check Point write ups). The lab reproduces its
+observable pattern so defenders can practise. It does not touch any real system.
+
+ARTEX won't be the last framework of its kind. [FRAMEWORKS.md](FRAMEWORKS.md)
+runs the same detections against three others reported in 2025 and 2026 (Cairn,
+PentAGI, Villager) to separate what holds for any agent attack from what is an
+ARTEX quirk. In short:
+- **What holds:** the way in is ordinary, and every framework enumerates and
+  reads in bulk.
+- **What doesn't:** the sub-agent collision is an ARTEX trace that the other
+  designs don't leave, and a framework running a local model makes no outside
+  LLM calls at all.
 
 ## What ARTEX is
 
@@ -72,6 +82,9 @@ python3 measure_emergent.py    # collisions from real concurrency, not injected
 python3 eval_reps.py           # repeat 15 times for variance
 python3 study_axes.py          # sub second retries, ROC window curve, sub agent count, CI
 python3 campaign.py            # run everything and write a report
+python3 compare_frameworks.py  # the same detections against other frameworks
+python3 study_frameworks.py    # the same, with error bars, sweeps, and time to detect
+python3 study_evasion.py       # what it costs to beat each rule, and records protected
 ```
 
 A full walkthrough with expected output is in [GUIDE.md](GUIDE.md).
@@ -86,12 +99,17 @@ A full walkthrough with expected output is in [GUIDE.md](GUIDE.md).
 | `detectors.py` | the naive and combined detection rules |
 | `measure*.py`, `eval_reps.py`, `study_axes.py` | the measurement studies |
 | `campaign.py` | runs the model comparison and all studies together |
+| `frameworks.py`, `compare_frameworks.py`, `study_frameworks.py`, `study_evasion.py` | profiles of other frameworks from public reports, and the comparison |
 
 ## The data, honestly
 
 - [RESULTS.md](RESULTS.md) has every experiment with observations, and marks which
 results are robust, which are suggestive, and which are an artifact of how the
 data was built.
+- [FRAMEWORKS.md](FRAMEWORKS.md) compares ARTEX with Cairn, PentAGI, and
+Villager, and marks which settings come from a report and which are assumed.
+- [PREDICTIONS.md](PREDICTIONS.md) lists what the model predicts for a real
+PentAGI run, written before running it.
 - [NUMBERS.md](NUMBERS.md) traces every headline figure to the exact experiment
 that produced it, so nothing is conflated.
 
