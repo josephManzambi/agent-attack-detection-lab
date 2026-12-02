@@ -5,6 +5,13 @@ agents. You run the attack, hunt it in the logs, and see for yourself where
 detection holds and where it breaks. Everything runs on your own machine, all of
 the data is made up, and no real attack tool is run.
 
+![Lab infrastructure: an isolated, closed loop on one machine](docs/lab-infra.png)
+
+The lab is a closed loop on a single machine: an open-source agent framework
+drives a disposable sandbox against a toy portal on a Docker network with no
+route to the internet, the model runs locally, and the portal's own log is what
+the detectors read. Source: [`docs/lab-infra.mmd`](docs/lab-infra.mmd).
+
 ARTEX is the worked example, because it is the best documented agentic
 offensive framework (the FBI FLASH of 13 November 2026, plus the Google/Mandiant,
 Microsoft, Zscaler, Elastic, and Check Point write ups). The lab reproduces its
