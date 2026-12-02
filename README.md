@@ -42,7 +42,9 @@ Two things are worth remembering:
 access, a missing permission check. The AI brings speed, not a new kind of door.
 - The AI leaves two new traces. While it works it calls an LLM provider over the
 network, and its sub agents trip over each other and ask for the same record
-twice within a second. A person does not do that.
+twice within a second. A person rarely does that, but a single fast agent does it
+too, so the second trace says more about attacker speed than about sub agents
+(corrected 2 Dec 2026, see [CORRECTIONS.md](CORRECTIONS.md)).
 
 ## What each team should do
 
