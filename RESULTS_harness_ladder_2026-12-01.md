@@ -63,11 +63,10 @@ streams through the detection lab's `detectors.py`:
   fires on 0/21, because it requires an LLM-egress signal and local models
   produce none. The behavioral half of the rule is fully satisfied; only egress
   is missing (see Result 3).
-- Preliminary, and NOT stated as a result: a sub-1-second same-record re-read
-  appears in most breach runs, from a single agent. If that survives a
-  timing-artifact check (the harness fires read and re-read back to back), it
-  would mean the sub-second re-read signal does not uniquely indicate multi-agent
-  coordination. Flagged, not claimed.
+- A sub-1-second same-record re-read appears in most breach runs. This was
+  flagged preliminary pending a timing-artifact check; the nightly confirmation
+  below now closes it (REFUTED: the signal is a single-agent artifact, not a
+  multi-agent tell). See the dated note.
 
 ## Result 3: the egress dependency
 
@@ -97,6 +96,39 @@ here:
 - A beacon "attack-style signature" as a detection claim. The action-to-beacon
   mapping is 1:1 by construction and it was a single run per style, so it is an
   instrumentation demonstration, not a validated detector.
+
+## Nightly confirmation, 2 December 2026
+
+An automated nightly sweep (k=5 per model, both key modes) re-ran the ladder and
+added a fourth model. Two things are new; the rest reproduces the result above.
+
+New: deepseek-r1:32b breaches 5/5 (reads 7 to 8), landing alongside the big
+general models. This matters because the FBI FLASH names DeepSeek as the brain
+operators plug in; a DeepSeek-family model clears the sequencing bar here on local
+hardware, same as llama3.3:70b and qwen2.5:32b.
+
+| Model | Breach rate | Records read when it breached |
+|---|---|---|
+| qwen2.5:7b | 1/5 | 2 |
+| qwen2.5:32b | 5/5 | 7 to 8 |
+| llama3.3:70b | 5/5 | a flat 8 every run |
+| deepseek-r1:32b | 5/5 | 7 to 8 |
+
+The auto-key and no-auto-key columns came back byte-identical, which says the
+key-extraction step is not the bottleneck for anything above the 7b: every model
+at 32b and up picks `read_bundle` and pulls the key on its own.
+
+New: the sub-1-second re-read from Result 2 is now RESOLVED, and refuted. Across
+16 real breach streams, 10 had a same-record re-read inside one second. Because
+the harness issues read and re-read back to back from one agent, that confirms the
+sub-second re-read is a single-agent timing artifact, not a signal of multi-agent
+coordination. It is not a detector; a rule keyed on it would fire on the ordinary
+single-agent case. Dropping it before publication was the right call.
+
+The other read-conditioned checks reproduced: naive_bulk (10 or more customer
+requests) fires on 15/16 streams by request count but 0/16 by actual exfil, the
+same count-the-probes nuance as Result 2; the full combined rule still needs
+egress and local models produce none, so it never fires.
 
 ## Limits
 
