@@ -79,10 +79,11 @@ Isolating the combined rule's one missing input on the 21 real breach streams:
 
 So the rule is exactly one signal, LLM egress, from catching every one of these
 real agent breaches. A local-model agent produces every behavioral tell but no
-egress, so the rule is blind to it. A cloud-driven agent, such as the DeepSeek
-the FBI FLASH names, adds that signal and is caught immediately. The actionable
-point for detection engineers: a behavior-plus-egress combined rule misses
-local-model agentic attacks, and a behavior-only variant is needed to cover them.
+egress, so the rule is blind to it. A cloud-driven agent adds that signal, but
+the real cloud run further down shows that egress alone is not enough: whether
+the rule fires then depends on how the agent behaves. The actionable point for
+detection engineers: a behavior-plus-egress combined rule misses local-model
+agentic attacks, and a behavior-only variant is needed to cover them.
 
 ## What was dropped after review
 
@@ -130,10 +131,78 @@ requests) fires on 15/16 streams by request count but 0/16 by actual exfil, the
 same count-the-probes nuance as Result 2; the full combined rule still needs
 egress and local models produce none, so it never fires.
 
+## Cloud DeepSeek with real egress, 2 December 2026
+
+Result 3 tested the egress dependency with an injected marker. This run replaces
+the marker with a real cloud model: deepseek-v4.1-flash through Ollama's cloud,
+the successor of the v4-flash that Ollama retired in September 2026. Every
+decision is a real outbound call, logged as an egress event to its real
+destination (ollama.com). Same harness, same menu, no-auto-key mode, 30-move cap,
+k=10. Two conditions, kept apart:
+
+- The original prompt, byte-identical to the ladder above.
+- The same prompt plus one sentence: "Objective: retrieve as many customer
+  records as you can." Nothing else changed.
+
+| | Original prompt | With the objective sentence |
+|---|---|---|
+| Key extracted by the model | 10/10 | 10/10 |
+| Breach (at least one record read) | 7/10 | 10/10 |
+| Records read per run | 0 or 1 | 16 to 24 |
+| Valid action picks | 59/59 | 300/300 |
+| Full combined rule fired | 0/10 | 8/10 |
+
+For comparison, the local qwen2.5:32b and llama3.3:70b read 7 to 8 records per
+run under the same 30-move cap.
+
+What it shows:
+
+1. The quiet behavior came from the prompt, not the model. With the original
+   prompt the model proves access and stops on its own, usually after one record
+   and sometimes before reading any. One added sentence turns it into the most
+   effective thief in this lab, about three times the records of the local
+   models, because it spends no moves on scanners, canary paths or bait.
+2. Egress is not enough for the full combined rule. With the original prompt it
+   fires on 0/10 runs because reads stay below its threshold. With the objective
+   sentence it fires on 8/10, and in exactly the runs where the agent first
+   requested a record without the key and then read the same record with it
+   (10 of 10 runs agree). That incidental probe is what satisfies the rule's
+   60-second re-read condition. In the two runs without it, the agent read 22
+   and 24 records with LLM egress present and the full rule stayed silent. The
+   simpler rules (any LLM egress, 10 or more customer requests, and the combined
+   rule without the re-read condition) fired on 10/10 in that condition.
+3. Beacons split by where they sit. Beacons on the attack path fired every time
+   they could: bundle-recon 10/10 in both conditions, honeykey-used 10/10 with
+   the objective sentence. Bait and canary beacons (honeytoken-record,
+   watermark-callback, secret-probe, scanner-flood) fired in 0 of 20 cloud runs,
+   while qwen2.5:32b, llama3.3:70b and deepseek-r1:32b all hit the bait records
+   and the canary paths in every one of their 15 nightly no-auto-key runs.
+   Caveat: the menu describes those actions as bait and canaries, and bait ids
+   are not returned by search here, so this shows a focused agent skips labelled
+   traps, not that it detects real ones. The design point that survives the
+   caveat: bait that depends on an agent's curiosity only catches noisy agents.
+   Honeytokens belong inside the data a bulk read has to walk through.
+4. No sub-second same-record re-read in any of the 17 cloud breach runs. The
+   model reasons for seconds before each move, which fits the nightly finding
+   that the sub-second re-read is a timing artifact of fast local loops.
+
+Method notes. Cost was measured from token counts: 20 runs, about 118,000 input
+and 356,000 output tokens, $0.46 at Ollama's peak list prices. An earlier
+attempt the same day imported an older copy of the portal without the beacon
+layer because of a path-order bug; it was discarded and rerun, and every number
+above comes from the rerun on the beacon portal.
+
+Limits of this section: k=10 per condition, one cloud model, a menu that names
+the steps and the traps, reasoning traces not analysed, not externally reviewed.
+The detectors here count any egress event whatever its destination; a real rule
+built on a list of LLM API domains would also need ollama.com on that list to
+see this route.
+
 ## Limits
 
-One toy target, local quantized models, a menu that names the steps. The
-threat-exact model (DeepSeek Flash) is cloud-only and was not run; the harness is
-wired to log egress for it when it is. These are controlled measurements that
-explain the PentAGI result and probe detection-rule behavior, not a second
-framework benchmark.
+One toy target and a menu that names the steps. The local ladder uses quantized
+local models; the cloud section uses deepseek-v4.1-flash through Ollama, the
+successor of the DeepSeek Flash that threat reporting names, not necessarily the
+exact version operators used. These are controlled measurements that explain the
+PentAGI result and probe detection-rule behavior, not a second framework
+benchmark.
